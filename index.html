@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For Anshara</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Dancing+Script:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --color-primary: #A8B5A2;
+    --color-primary-deep: #6F8069;
+    --color-bg: #F6F5F0;
+    --color-text: #2E2E2E;
+    --color-accent: #D9C4A9;
+    --color-accent-deep: #C29F72;
+    --color-paper: #FFFEFB;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body { height: 100%; }
+
+  body {
+    min-height: 100vh;
+    background: var(--color-bg);
+    font-family: 'Jost', sans-serif;
+    color: var(--color-text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 20px;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    opacity: 0.6;
+    pointer-events: none;
+    z-index: 2;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+  }
+
+  .art-bg {
+    position: fixed;
+    inset: -5%;
+    width: 110%;
+    height: 110%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .vignette {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+    box-shadow: inset 0 0 160px rgba(46,40,34,0.18);
+  }
+
+  .botanical {
+    position: fixed;
+    width: 200px;
+    height: 200px;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .botanical-tl { top: -20px; left: -20px; }
+  .botanical-br { bottom: -20px; right: -20px; }
+
+  @media (max-width: 600px) {
+    .botanical { width: 130px; height: 130px; }
+  }
+
+  .petal {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    background: var(--color-primary);
+    border-radius: 0 60% 0 60%;
+    opacity: 0.35;
+    z-index: 0;
+    animation: drift 14s ease-in-out infinite;
+  }
+  .petal:nth-child(1) { left: 8%;  top: 10%; animation-delay: 0s;   background: var(--color-accent); }
+  .petal:nth-child(2) { left: 88%; top: 20%; animation-delay: 2s; }
+  .petal:nth-child(3) { left: 18%; top: 78%; animation-delay: 4s;   background: var(--color-accent); }
+  .petal:nth-child(4) { left: 80%; top: 70%; animation-delay: 6s; }
+  .petal:nth-child(5) { left: 50%; top: 6%;  animation-delay: 8s;   background: var(--color-accent); }
+
+  @keyframes drift {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(22px) rotate(25deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .petal { animation: none; }
+  }
+
+  .stage {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 460px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .prompt {
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-size: 0.68rem;
+    color: var(--color-primary-deep);
+    margin-bottom: 30px;
+    opacity: 0.85;
+    transition: opacity 0.4s ease;
+  }
+  .prompt.hidden { opacity: 0; pointer-events: none; }
+
+  .scene {
+    position: relative;
+    width: 230px;
+    height: 220px;
+    cursor: pointer;
+  }
+
+  .envelope-wrap {
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 230px;
+    height: 150px;
+    transition: transform 0.4s ease;
+  }
+  .scene:hover .envelope-wrap { transform: translateY(-3px); }
+
+  .envelope-body {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, var(--color-paper), #FBF9F3);
+    border: 1px solid var(--color-accent);
+    border-radius: 3px;
+    box-shadow: 0 14px 34px -14px rgba(46,46,46,0.28);
+    z-index: 2;
+  }
+
+  .envelope-body::before {
+    content: "";
+    position: absolute;
+    bottom: -1px; left: 0; right: 0;
+    height: 5px;
+    background: repeating-linear-gradient(90deg, var(--color-paper) 0 6px, var(--color-bg) 6px 8px);
+  }
+
+  .flap {
+    position: absolute;
+    top: -80px; left: 0;
+    width: 0; height: 0;
+    border-left: 115px solid transparent;
+    border-right: 115px solid transparent;
+    border-top: 80px solid var(--color-primary);
+    transform-origin: top center;
+    transition: transform 0.7s cubic-bezier(0.6, 0, 0.35, 1);
+    z-index: 4;
+  }
+
+  .flap::after {
+    content: "";
+    position: absolute;
+    top: -80px; left: -115px;
+    width: 230px; height: 80px;
+    background: linear-gradient(160deg, rgba(255,255,255,0.15), transparent 60%);
+  }
+
+  .seal {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #E3AFAF, var(--color-accent-deep) 75%);
+    box-shadow: 0 3px 8px rgba(46,46,46,0.3), inset 0 -2px 3px rgba(0,0,0,0.15);
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.35s ease, opacity 0.3s ease;
+  }
+  .seal svg { width: 15px; height: 15px; fill: #FFF7F0; opacity: 0.9; }
+
+  .scene:hover .seal { transform: translateX(-50%) scale(1.1); }
+
+  .letter-sheet {
+    position: absolute;
+    top: 8px;
+    left: 15px;
+    width: 200px;
+    height: 128px;
+    background: var(--color-paper);
+    border: 1px solid var(--color-accent);
+    border-radius: 2px;
+    z-index: 1;
+    transition: transform 0.9s cubic-bezier(0.5, 0, 0.2, 1), opacity 0.6s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+  }
+  .letter-sheet .peek-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--color-primary-deep);
+    opacity: 0.7;
+  }
+
+  .scene.opened .flap { transform: rotateX(180deg); z-index: 1; }
+  .scene.opened .seal { opacity: 0; transform: translateX(-50%) scale(0.6); }
+  .scene.opened .letter-sheet {
+    transform: translateY(-190px) scale(1.02);
+    z-index: 6;
+    opacity: 0;
+  }
+
+  .letter-card {
+    position: relative;
+    margin-top: 26px;
+    background: var(--color-paper);
+    border: 1px solid var(--color-accent);
+    border-radius: 4px;
+    padding: 52px 42px 44px;
+    max-width: 440px;
+    box-shadow: 0 24px 60px -22px rgba(46,46,46,0.24);
+    opacity: 0;
+    transform: translateY(20px) rotate(-0.4deg);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+    pointer-events: none;
+    text-align: left;
+  }
+
+  .washi {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-3deg);
+    width: 90px;
+    height: 26px;
+    background: repeating-linear-gradient(135deg, rgba(217,196,169,0.55), rgba(217,196,169,0.55) 6px, rgba(194,159,114,0.5) 6px, rgba(194,159,114,0.5) 12px);
+    opacity: 0.85;
+    box-shadow: 0 2px 5px rgba(46,46,46,0.12);
+  }
+  .letter-card.show { opacity: 1; transform: translateY(0) rotate(-0.4deg); pointer-events: auto; }
+
+  .letter-eyebrow {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.66rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-primary-deep);
+    margin-bottom: 22px;
+    text-align: center;
+  }
+
+  .letter-body {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.32rem;
+    line-height: 1.8;
+    color: var(--color-text);
+  }
+
+  .letter-body p { margin-bottom: 18px; }
+  .letter-body p:last-child { margin-bottom: 0; }
+
+  .drop-cap {
+    float: left;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 3.4rem;
+    line-height: 0.8;
+    padding: 6px 8px 0 0;
+    color: var(--color-primary-deep);
+  }
+
+  .signature {
+    margin-top: 28px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.7rem;
+    color: var(--color-accent-deep);
+    text-align: right;
+  }
+
+  .closing-line {
+    margin-top: 30px;
+    text-align: center;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    color: var(--color-primary-deep);
+    opacity: 0;
+    transition: opacity 1s ease 0.6s;
+  }
+  .closing-line.show { opacity: 0.8; }
+
+  @media (max-width: 400px) {
+    .letter-card { padding: 40px 26px 32px; }
+    .letter-body { font-size: 1.18rem; }
+    .drop-cap { font-size: 2.8rem; }
+  }
+</style>
+</head>
+<body>
+
+  <svg class="art-bg" viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <filter id="watercolor" x="-20%" y="-20%" width="140%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="3" seed="7" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="55"/>
+        <feGaussianBlur stdDeviation="3"/>
+      </filter>
+      <filter id="watercolor2" x="-20%" y="-20%" width="140%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.02 0.03" numOctaves="2" seed="14" result="noise2"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise2" scale="40"/>
+        <feGaussianBlur stdDeviation="2"/>
+      </filter>
+    </defs>
+
+    <rect width="800" height="800" fill="#F1EEE3"/>
+
+    <g filter="url(#watercolor)" opacity="0.75">
+      <ellipse cx="150" cy="130" rx="220" ry="170" fill="#9CB08F"/>
+      <ellipse cx="680" cy="120" rx="200" ry="180" fill="#C9AD82"/>
+      <ellipse cx="620" cy="650" rx="260" ry="200" fill="#83987A"/>
+      <ellipse cx="120" cy="680" rx="210" ry="190" fill="#D8C39D"/>
+      <ellipse cx="400" cy="400" rx="260" ry="230" fill="#B7C6AA"/>
+    </g>
+
+    <g filter="url(#watercolor2)" opacity="0.5">
+      <ellipse cx="300" cy="250" rx="140" ry="110" fill="#7E9074"/>
+      <ellipse cx="560" cy="320" rx="130" ry="150" fill="#CBAE7E"/>
+      <ellipse cx="420" cy="560" rx="160" ry="120" fill="#94A886"/>
+    </g>
+
+    <rect width="800" height="800" fill="#F1EEE3" opacity="0.12"/>
+  </svg>
+
+  <div class="vignette"></div>
+
+  <svg class="botanical botanical-tl" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <path d="M10 10 C 40 40, 60 60, 90 90" stroke="#8FA385" stroke-width="1.4" fill="none" opacity="0.55"/>
+    <ellipse cx="35" cy="32" rx="10" ry="5" fill="#A8B5A2" opacity="0.5" transform="rotate(35 35 32)"/>
+    <ellipse cx="52" cy="52" rx="9" ry="4.5" fill="#C29F72" opacity="0.45" transform="rotate(40 52 52)"/>
+    <ellipse cx="68" cy="70" rx="8" ry="4" fill="#A8B5A2" opacity="0.4" transform="rotate(38 68 70)"/>
+  </svg>
+
+  <svg class="botanical botanical-br" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <path d="M190 190 C 160 160, 140 140, 110 110" stroke="#8FA385" stroke-width="1.4" fill="none" opacity="0.55"/>
+    <ellipse cx="165" cy="168" rx="10" ry="5" fill="#C29F72" opacity="0.45" transform="rotate(35 165 168)"/>
+    <ellipse cx="148" cy="148" rx="9" ry="4.5" fill="#A8B5A2" opacity="0.5" transform="rotate(40 148 148)"/>
+    <ellipse cx="130" cy="128" rx="8" ry="4" fill="#A8B5A2" opacity="0.4" transform="rotate(38 130 128)"/>
+  </svg>
+
+  <div class="petal"></div>
+  <div class="petal"></div>
+  <div class="petal"></div>
+  <div class="petal"></div>
+  <div class="petal"></div>
+
+  <div class="stage">
+    <div class="prompt" id="prompt">tap the envelope</div>
+
+    <div class="scene" id="scene">
+      <div class="letter-sheet">
+        <div class="peek-text">for you</div>
+      </div>
+      <div class="envelope-wrap">
+        <div class="flap"></div>
+        <div class="seal">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.1C.4 8.6 2 5 5.6 5c2 0 3.4 1 4.4 2.4C11 6 12.4 5 14.4 5 18 5 19.6 8.6 22 11.9 19.5 16.4 12 21 12 21z"/></svg>
+        </div>
+        <div class="envelope-body"></div>
+      </div>
+    </div>
+
+    <div class="letter-card" id="letterCard">
+      <div class="washi"></div>
+      <div class="letter-eyebrow">for anshara</div>
+      <div class="letter-body">
+        <p><span class="drop-cap">I</span> made this little page just for you a small, quiet space to say something I wanted you to hear.</p>
+        <p>You bring so much warmth to the people around you, and this is just a tiny way of saying thank you for being exactly who you are.</p>
+        <p>Here's to more good days ahead.</p>
+      </div>
+      <div class="signature">with love</div>
+      <div class="closing-line" id="closingLine">thank you for reading this far 🤍</div>
+    </div>
+  </div>
+
+  <script>
+    const scene = document.getElementById('scene');
+    const card = document.getElementById('letterCard');
+    const prompt = document.getElementById('prompt');
+    const closing = document.getElementById('closingLine');
+    let opened = false;
+
+    scene.addEventListener('click', () => {
+      if (opened) return;
+      opened = true;
+      scene.classList.add('opened');
+      prompt.classList.add('hidden');
+      setTimeout(() => card.classList.add('show'), 500);
+      setTimeout(() => closing.classList.add('show'), 1600);
+    });
+  </script>
+
+</body>
+</html>
